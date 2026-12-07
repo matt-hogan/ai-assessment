@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Field Operations — Work Orders</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <!-- Simple Sign-In Picker -->
+  <div id="signin-modal" class="modal-backdrop">
+    <div class="modal small">
+      <h2>Select User</h2>
+      <p class="muted">Choose a role to view work orders (fictional demo data, no password required).</p>
+      <div id="signin-list" class="signin-list"></div>
+    </div>
+  </div>
+
+  <!-- Main App -->
+  <header class="topbar">
+    <h1>Work Orders</h1>
+    <div class="user-bar">
+      <label for="user-switcher">Signed in as:</label>
+      <select id="user-switcher"></select>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Import Report -->
+    <section id="import-report" class="banner hidden"></section>
+
+    <!-- Summary -->
+    <section id="summary-bar" class="summary-grid"></section>
+
+    <!-- Actions -->
+    <section class="actions-bar">
+      <button id="btn-new" class="btn primary">+ New Order</button>
+      <div class="actions-right">
+        <button id="btn-import" class="btn">Import CSV</button>
+        <button id="btn-export" class="btn">Export CSV</button>
+      </div>
+    </section>
+
+    <!-- Filters -->
+    <section class="filters-bar">
+      <input id="search-input" type="search" placeholder="Search ID, customer, town, issue, tech..." />
+      <select id="filter-status">
+        <option value="">All Statuses</option>
+        <option>New</option>
+        <option>Scheduled</option>
+        <option>In Progress</option>
+        <option>Completed</option>
+        <option>Cancelled</option>
+      </select>
+      <select id="filter-town">
+        <option value="">All Towns</option>
+      </select>
+      <select id="filter-priority">
+        <option value="">All Priorities</option>
+        <option>High</option>
+        <option>Medium</option>
+        <option>Low</option>
+      </select>
+    </section>
+
+    <!-- Work Orders Table -->
+    <section class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th class="sortable" data-sort="id">ID</th>
+            <th class="sortable" data-sort="customer">Customer</th>
+            <th class="sortable" data-sort="town">Town</th>
+            <th class="sortable" data-sort="issue">Issue</th>
+            <th class="sortable" data-sort="priority">Priority</th>
+            <th class="sortable" data-sort="status">Status</th>
+            <th class="sortable" data-sort="assigned_to">Assigned To</th>
+            <th class="sortable" data-sort="created_on">Created</th>
+            <th class="sortable" data-sort="due_on">Due</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="orders-body"></tbody>
+      </table>
+      <p id="empty-state" class="muted empty hidden">No work orders match the current filters.</p>
+    </section>
+  </main>
+
+  <!-- Create / Edit Work Order Modal -->
+  <div id="order-modal" class="modal-backdrop hidden">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="order-modal-title">New Work Order</h2>
+        <button id="order-modal-close" class="btn-icon" aria-label="Close">&times;</button>
+      </div>
+      <div id="form-error" class="alert error hidden"></div>
+      <form id="order-form">
+        <input type="hidden" id="wo-id" />
+        <div class="form-grid">
+          <label>Customer *
+            <input id="wo-customer" required maxlength="120" />
+          </label>
+          <label>Town *
+            <input id="wo-town" required maxlength="80" />
+          </label>
+          <label class="full">Issue *
+            <input id="wo-issue" required maxlength="300" />
+          </label>
+          <label>Priority *
+            <select id="wo-priority" required>
+              <option value="High">High</option>
+              <option value="Medium" selected>Medium</option>
+              <option value="Low">Low</option>
+            </select>
+          </label>
+          <label>Status *
+            <select id="wo-status" required></select>
+          </label>
+          <label>Assigned Technician
+            <select id="wo-tech"></select>
+          </label>
+          <label>Due Date *
+            <input id="wo-due" type="date" required />
+          </label>
+        </div>
+        <div class="modal-actions">
+          <button type="button" id="order-cancel" class="btn">Cancel</button>
+          <button type="submit" class="btn primary">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Audit Log Modal -->
+  <div id="log-modal" class="modal-backdrop hidden">
+    <div class="modal small">
+      <div class="modal-header">
+        <h2 id="log-modal-title">Audit Log</h2>
+        <button id="log-modal-close" class="btn-icon" aria-label="Close">&times;</button>
+      </div>
+      <ul id="audit-list" class="audit-list"></ul>
+      <div class="modal-actions">
+        <button type="button" id="log-close-btn" class="btn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Import CSV Modal -->
+  <div id="import-modal" class="modal-backdrop hidden">
+    <div class="modal small">
+      <div class="modal-header">
+        <h2>Import Work Orders CSV</h2>
+        <button id="import-modal-close" class="btn-icon" aria-label="Close">&times;</button>
+      </div>
+      <p class="muted">Max file size: 1 MB. Required columns: id, customer, town, issue, priority, status, assigned_to, created, due. Blank priority defaults to Medium.</p>
+      <div id="import-error" class="alert error hidden"></div>
+      <form id="import-form">
+        <input id="csv-file" type="file" accept=".csv,text/csv" required />
+        <div class="modal-actions">
+          <button type="button" id="import-cancel" class="btn">Cancel</button>
+          <button type="submit" class="btn primary">Upload &amp; Import</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

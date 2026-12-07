@@ -1,0 +1,17 @@
+id,customer,town,issue,priority,status,assigned_to,created,due
+WO-1001,J. Alvarez,Buhler,Fiber cut at pedestal,High,In Progress,T.
+Nguyen,2026-11-02,2026-11-04
+WO-1002,Maple Dental,Hutchinson,Intermittent drops,medium,new,,2026-11-03,2026-11-10
+WO-1003,R. Becker,Newton,ONT replacement,Low,Scheduled,T.
+Nguyen,2026-11-05,2026-11-12
+WO-1004,Carson Farms,Inman,No signal after storm,High,Completed,D.
+Ortiz,2026-10-28,2026-10-30
+WO-1005,Riverside Cafe,Hutchinson,Router swap,,Scheduled,D.
+Ortiz,2026-11-06,2026-11-09
+WO-1006,P. Lindqvist,Buhler,Slow speeds,Medium,In progress,T.
+Nguyen,2026-11-07,11/08/2026
+WO-1002,Maple Dental,Hutchinson,Intermittent drops,Medium,New,,2026-11-03,2026-11-10
+WO-1008,S. Okafor,McPherson,Conduit damage,High,Completed,,2026-11-01,2026-11-03
+WO-1009,Hilltop Church,Newton,New install,Low,Cancelled,,2026-11-08,2026-11-20
+WO-1010,A. Brandt,Inman,Static on phone line,Medium,Scheduled,D.
+Ortiz,2026-11-12,2026-11-05

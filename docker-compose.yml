@@ -1,0 +1,13 @@
+services:
+  app:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - workorders_db:/app/db
+    environment:
+      - DB_PATH=/app/db/work_orders.db
+    restart: unless-stopped
+
+volumes:
+  workorders_db:

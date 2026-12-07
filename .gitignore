@@ -1,0 +1,13 @@
+/*
+!.gitignore
+!LICENSE
+!Dockerfile
+!docker-compose.yml
+!README.md
+!requirements.txt
+!pytest.ini
+!app/
+!data/
+!tests/
+__pycache__/
+*.db
